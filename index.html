@@ -290,6 +290,7 @@ function drawSource(src, mirror) {
   const [vw, vh] = srcSize(src); if (!vw) return false;
   let cw = vw, ch = vw * 3 / 4; if (ch > vh) { ch = vh; cw = vh * 4 / 3; }
   const cx = (vw - cw) / 2, cy = (vh - ch) / 2;
+  crop = [cx, cy, cw, ch];
   const target = lens.k === 'pixel' ? tctx : sctx, tw = lens.k === 'pixel' ? 64 : W, th = lens.k === 'pixel' ? 48 : H;
   target.save();
   if (mirror) { target.translate(tw, 0); target.scale(-1, 1); }
@@ -300,7 +301,8 @@ function drawSource(src, mirror) {
   return true;
 }
 
-let outBuf = null;
+let outBuf = null, capturing = false, crop = [0, 0, 1, 1];
+const air = {on: false, lm: null, tip: null, down: false, stroke: null, color: '#ff4d6d', last: 0, busy: false};
 function process(t) {
   const img = sctx.getImageData(0, 0, W, H), s = img.data;
   if (!outBuf) outBuf = sctx.createImageData(W, H);
@@ -377,11 +379,15 @@ function compose(t) {
     if (p.pen) { vctx.strokeStyle = p.pen; vctx.lineWidth = 7; vctx.lineCap = 'round'; vctx.lineJoin = 'round'; vctx.beginPath(); p.pts.forEach(([x, y], i) => i ? vctx.lineTo(x, y) : vctx.moveTo(x, y)); if (p.pts.length === 1) vctx.lineTo(p.pts[0][0] + .1, p.pts[0][1]); vctx.stroke(); continue; }
     const im = stampImg[p.k]; vctx.drawImage(im, p.x - im.width / 2, p.y - im.height / 2);
   }
+  if (air.on && air.tip && !capturing) {
+    vctx.lineWidth = 3; vctx.strokeStyle = '#fff'; vctx.fillStyle = air.down ? air.color : 'rgba(255,255,255,.25)';
+    vctx.beginPath(); vctx.arc(air.tip[0], air.tip[1], air.down ? 9 : 14, 0, 7); vctx.fill(); vctx.stroke();
+  }
 }
 
 function render(t) {
   const src = still || (running ? video : null);
-  if (src && drawSource(src, src === video && facing === 'user')) { process(t || 0); compose(t || 0); }
+  if (src && drawSource(src, src === video && facing === 'user')) { if (src === video) airStep(t || 0); process(t || 0); compose(t || 0); }
 }
 let last = 0;
 function loop(t) {
@@ -444,7 +450,7 @@ async function shoot() {
     for (let n = 3; n > 0; n--) { c.textContent = n; tick(); await new Promise(r => setTimeout(r, 1000)); }
     c.style.display = 'none';
   }
-  render(performance.now());
+  capturing = true; render(performance.now()); capturing = false;
   beep();
   const f = $('flash'); f.style.transition = 'none'; f.style.opacity = '1';
   requestAnimationFrame(() => { f.style.transition = ''; f.style.opacity = '0'; });
@@ -548,9 +554,15 @@ PENS.forEach(([col, n]) => {
   const b = document.createElement('button'); b.className = 'chip'; b.dataset.s = 'pen:' + col; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', 'false');
   const c = document.createElement('canvas'); c.width = 12; c.height = 12; const x = c.getContext('2d'); x.fillStyle = col; x.fillRect(1, 9, 3, 3); x.fillRect(3, 7, 3, 3); x.fillRect(5, 5, 3, 3); x.fillRect(7, 3, 3, 3); x.fillRect(9, 1, 3, 3);
   c.style.width='26px';c.style.height='26px';c.style.imageRendering='pixelated';b.appendChild(c);
-  b.onclick = () => { stampSel = 'pen:' + col; document.querySelectorAll('#stamps .chip[data-s]').forEach(c2 => c2.setAttribute('aria-pressed', c2 === b)); };
+  b.onclick = () => { stampSel = 'pen:' + col; air.color = col; document.querySelectorAll('#stamps .chip[data-s]').forEach(c2 => c2.setAttribute('aria-pressed', c2 === b)); };
   $('stamps').insertBefore(b, $('stamps').firstChild);
 });
+{
+  const b = document.createElement('button'); b.className = 'chip'; b.id = 'airBtn'; b.setAttribute('aria-pressed', 'false');
+  b.textContent = 'Desenhar no ar';
+  b.onclick = () => toggleAir(b);
+  $('stamps').insertBefore(b, $('stamps').firstChild);
+}
 [['Desfazer', () => placed.pop()], ['Limpar', () => placed.length = 0]].forEach(([n, f]) => {
   const b = document.createElement('button'); b.className = 'chip'; b.textContent = n; b.onclick = () => { f(); if (still) render(); };
   $('stamps').appendChild(b);
@@ -603,6 +615,42 @@ $('file').onchange = e => {
   im.onload = () => { still = im; render(performance.now()); $('msg').style.display = 'none'; shoot(); };
   im.src = URL.createObjectURL(f); e.target.value = '';
 };
+
+/* ---------- desenhar no ar (rastreamento da mão, carregado só quando ligado) ---------- */
+async function toggleAir(b) {
+  if (air.on) { air.on = false; air.tip = null; air.stroke = null; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Desenhar no ar'; return; }
+  if (!air.hl) {
+    b.textContent = 'Carregando...';
+    try {
+      const v = await import('./mp/vision_bundle.mjs');
+      const files = await v.FilesetResolver.forVisionTasks(new URL('mp/wasm', location.href).href);
+      const opts = d => ({baseOptions: {modelAssetPath: 'mp/hand_landmarker.task', delegate: d}, runningMode: 'VIDEO', numHands: 1});
+      try { air.hl = await v.HandLandmarker.createFromOptions(files, opts('GPU')); }
+      catch (e) { air.hl = await v.HandLandmarker.createFromOptions(files, opts('CPU')); }
+    } catch (e) { b.textContent = 'Desenhar no ar'; toast('Não consegui carregar o rastreamento da mão. Confira a internet.'); return; }
+  }
+  air.on = true; b.setAttribute('aria-pressed', 'true'); b.textContent = 'No ar: ligado';
+  toast('Junte o polegar e o indicador para riscar. Separe para parar.');
+}
+function airStep(t) {
+  if (!air.on || !air.hl || video.readyState < 2) return;
+  if (t - air.last < 66) return; air.last = t;
+  let res; try { res = air.hl.detectForVideo(video, performance.now()); } catch (e) { return; }
+  const h = res && res.landmarks && res.landmarks[0];
+  if (!h) { air.tip = null; air.down = false; air.stroke = null; return; }
+  const vw = video.videoWidth, vh = video.videoHeight, [cx, cy, cw, ch] = crop;
+  const map = p => { let x = (p.x * vw - cx) / cw * OW; const y = (p.y * vh - cy) / ch * OH; if (facing === 'user') x = OW - x; return [x, y]; };
+  const a = map(h[8]), th = map(h[4]), w0 = map(h[0]), w9 = map(h[9]);
+  const size = Math.hypot(w0[0] - w9[0], w0[1] - w9[1]) || 1;
+  const pinch = Math.hypot(a[0] - th[0], a[1] - th[1]) / size;
+  const tip = [(a[0] + th[0]) / 2, (a[1] + th[1]) / 2];
+  air.tip = air.tip ? [air.tip[0] * .4 + tip[0] * .6, air.tip[1] * .4 + tip[1] * .6] : tip;
+  const down = air.down ? pinch < .55 : pinch < .35;
+  if (down && !air.down) { air.stroke = {pen: air.color, pts: []}; placed.push(air.stroke); }
+  if (!down) air.stroke = null;
+  air.down = down;
+  if (air.stroke) air.stroke.pts.push(air.tip.slice());
+}
 
 let tt = 0;
 function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => el.style.display = 'none', 2600); }
