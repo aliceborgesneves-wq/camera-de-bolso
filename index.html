@@ -100,7 +100,7 @@ button:focus-visible{outline:3px solid #222;outline-offset:2px}
     <div class="panel" id="stampTray"><div class="chips" id="stamps"></div></div>
     <div class="tools">
       <button class="tool" id="frameBtn">Moldura<b id="frameName">nenhuma</b></button>
-      <button class="tool" id="stampBtn" aria-pressed="false">Carimbo<b>tocar na tela</b></button>
+      <button class="tool" id="stampBtn" aria-pressed="false">Desenhar<b>carimbo e caneta</b></button>
       <button class="tool" id="timerBtn" aria-pressed="false">Timer<b id="timerName">desligado</b></button>
       <button class="tool" id="flipBtn">Virar<b id="camName">traseira</b></button>
     </div>
@@ -372,7 +372,10 @@ function compose(t) {
   const fr = FRAMES[frameIdx];
   if (fr !== 'nenhuma') vctx.drawImage(frameCache[fr] || (frameCache[fr] = buildFrame(fr)), 0, 0);
   vctx.imageSmoothingEnabled = false;
-  for (const p of placed) { const im = stampImg[p.k]; vctx.drawImage(im, p.x - im.width / 2, p.y - im.height / 2); }
+  for (const p of placed) {
+    if (p.pen) { vctx.strokeStyle = p.pen; vctx.lineWidth = 7; vctx.lineCap = 'round'; vctx.lineJoin = 'round'; vctx.beginPath(); p.pts.forEach(([x, y], i) => i ? vctx.lineTo(x, y) : vctx.moveTo(x, y)); if (p.pts.length === 1) vctx.lineTo(p.pts[0][0] + .1, p.pts[0][1]); vctx.stroke(); continue; }
+    const im = stampImg[p.k]; vctx.drawImage(im, p.x - im.width / 2, p.y - im.height / 2);
+  }
 }
 
 function render(t) {
@@ -539,6 +542,14 @@ stampKeys.forEach(k => {
   b.dataset.s = k;
   $('stamps').appendChild(b);
 });
+const PENS = [['#ff4d6d', 'Caneta vermelha'], ['#ffffff', 'Caneta branca'], ['#222222', 'Caneta preta'], ['#ffd93b', 'Caneta amarela']];
+PENS.forEach(([col, n]) => {
+  const b = document.createElement('button'); b.className = 'chip'; b.dataset.s = 'pen:' + col; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', 'false');
+  const c = document.createElement('canvas'); c.width = 12; c.height = 12; const x = c.getContext('2d'); x.fillStyle = col; x.fillRect(1, 9, 3, 3); x.fillRect(3, 7, 3, 3); x.fillRect(5, 5, 3, 3); x.fillRect(7, 3, 3, 3); x.fillRect(9, 1, 3, 3);
+  c.style.width='26px';c.style.height='26px';c.style.imageRendering='pixelated';b.appendChild(c);
+  b.onclick = () => { stampSel = 'pen:' + col; document.querySelectorAll('#stamps .chip[data-s]').forEach(c2 => c2.setAttribute('aria-pressed', c2 === b)); };
+  $('stamps').insertBefore(b, $('stamps').firstChild);
+});
 [['Desfazer', () => placed.pop()], ['Limpar', () => placed.length = 0]].forEach(([n, f]) => {
   const b = document.createElement('button'); b.className = 'chip'; b.textContent = n; b.onclick = () => { f(); if (still) render(); };
   $('stamps').appendChild(b);
@@ -548,12 +559,19 @@ $('stampBtn').onclick = () => {
   $('stampBtn').setAttribute('aria-pressed', stampMode);
   $('stampTray').style.display = stampMode ? 'block' : 'none';
   $('lensPanel').style.display = stampMode ? 'none' : 'block';
-  if (stampMode) toast('Toque na tela de cima para carimbar');
+  if (stampMode) toast('Escolha um carimbo ou caneta e toque na tela de cima');
 };
 view.addEventListener('pointerdown', e => {
   if (!stampMode) return;
-  const r = view.getBoundingClientRect();
-  placed.push({k: stampSel, x: (e.clientX - r.left) / r.width * OW, y: (e.clientY - r.top) / r.height * OH});
+  const r = view.getBoundingClientRect(), pt = ev => [(ev.clientX - r.left) / r.width * OW, (ev.clientY - r.top) / r.height * OH];
+  if (stampSel.startsWith('pen:')) {
+    const s = {pen: stampSel.slice(4), pts: [pt(e)]}; placed.push(s); view.setPointerCapture(e.pointerId);
+    const mv = ev => { s.pts.push(pt(ev)); if (still) render(); };
+    const up = () => { view.removeEventListener('pointermove', mv); view.removeEventListener('pointerup', up); view.removeEventListener('pointercancel', up); };
+    view.addEventListener('pointermove', mv); view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+    return;
+  }
+  const [x, y] = pt(e); placed.push({k: stampSel, x, y});
   tick();
 });
 
