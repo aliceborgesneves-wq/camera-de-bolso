@@ -669,7 +669,7 @@ function desenharCaca() {
     const p = por.get(k); if (!p.ms.has(f.missao)) { p.ms.add(f.missao); p.ultima = f.criada_em; if (p.ms.size === N) p.completou = f.criada_em; } });
   const lst = [...por.values()].sort((a, b) => (b.ms.size - a.ms.size) || ((a.completou || a.ultima) < (b.completou || b.ultima) ? -1 : 1));
   const ol = $("#placar"); ol.innerHTML = "";
-  if (!lst.length) { ol.innerHTML = '<div class="vz">ninguém pontuou ainda. bora?</div>'; return; }
+  if (!lst.length) { ol.innerHTML = '<div class="vz">ninguém pontuou ainda.</div>'; return; }
   lst.slice(0, 20).forEach((p, i) => { const li = document.createElement("li"); if (p.completou && i === 0) li.className = "campea";
     li.innerHTML = `<b>${i + 1}º</b><span></span><em>${p.ms.size}/${N}</em>`; li.querySelector("span").textContent = p.nome; ol.append(li); });
 }
