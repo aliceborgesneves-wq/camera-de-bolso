@@ -460,7 +460,7 @@ function desenharGrade(erro) {
   g.dataset.ids = ids; g.innerHTML = "";
   if (!lista.length) {
     const v = document.createElement("div"); v.className = "vazio papel";
-    v.innerHTML = filtroMinhas ? "<b>nenhuma sua ainda</b><p>aperta a bolinha vermelha e manda a primeira</p>" : erro ? "<b>ops</b><p>o álbum não carregou. confere a internet e aperta atualizar.</p>" : "<b>vem fazer parte do álbum?</b><p>é só apertar a bolinha vermelha e tirar a sua foto da festa</p>";
+    v.innerHTML = filtroMinhas ? "<b>nenhuma sua ainda</b><p>aperta a bolinha vermelha e manda a primeira</p>" : erro ? "<b>ops</b><p>o álbum não carregou. confere a internet e aperta atualizar.</p>" : "<b>vem fazer parte do álbum!</b><p>é só apertar a bolinha vermelha e tirar a sua foto da festa</p>";
     g.append(v); return;
   }
   lista.forEach(f => {
