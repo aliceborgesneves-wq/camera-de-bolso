@@ -101,6 +101,55 @@ main{position:relative;z-index:1;padding:calc(18px + var(--safe-t)) 14px calc(13
 .btn-sec svg{width:26px;height:26px}
 .btn-cam-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#F7EBD3;text-shadow:0 1px 2px #000}
 
+/* modos */
+.modos{display:flex;gap:10px;justify-content:center;margin:0 4px 22px}
+.modos button{flex:1;max-width:200px;padding:12px 8px;font-size:15px;background:#FBFAF6;box-shadow:0 3px 6px rgba(0,0,0,.35);transform:rotate(-1.2deg);position:relative}
+.modos button+button{transform:rotate(1.2deg)}
+.modos button.on{background:var(--rosa);color:#4A2A26;font-weight:bold}
+.modos button .nv{position:absolute;top:-9px;right:-6px;font-family:'Caveat';font-weight:700;font-size:16px;background:#B3202E;color:#fff;padding:0 7px;transform:rotate(8deg)}
+/* caça */
+.caca-topo{position:relative;margin:4px 6px 22px;padding:22px 16px 16px;text-align:center;transform:rotate(.8deg)}
+.caca-topo h2{font-family:'Playfair Display';font-style:italic;font-weight:600;font-size:26px;color:var(--vinho);line-height:1.1}
+.caca-topo p{font-size:12.5px;line-height:1.5;margin-top:6px;color:#5a4a40}
+.progresso{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.progresso i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 30%,#ECEAE6 60%,#C9C6C0 100%);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.progresso i.ok{background:radial-gradient(circle at 35% 30%,#FFF1B0 0,#E8C766 35%,#C39A35 75%,#9A7322 100%)}
+.progresso-txt{font-family:'Caveat';font-weight:700;font-size:22px;color:var(--vinho);margin-top:6px}
+.missoes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px}
+@media(min-width:600px){.missoes{grid-template-columns:repeat(3,1fr)}}
+.missao{position:relative;padding:12px 10px 10px;min-height:150px;display:flex;flex-direction:column;cursor:pointer;text-align:left}
+.missao:nth-child(odd){transform:rotate(-1.4deg)} .missao:nth-child(even){transform:rotate(1.1deg)}
+.missao .num{position:absolute;top:-10px;left:-6px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka';font-weight:700;font-size:15px;color:#1E1A18;background:radial-gradient(circle at 35% 30%,#fff 0 30%,#ECEAE6 60%,#C9C6C0 100%);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.missao .tit{font-family:'Caveat';font-weight:700;font-size:20px;line-height:1.05;color:var(--tinta);margin:6px 0 8px}
+.missao .thumb{margin-top:auto;height:70px;background:#E9E2CF;display:flex;align-items:center;justify-content:center;font-size:11px;color:#8a7f70;overflow:hidden}
+.missao .thumb img{width:100%;height:100%;object-fit:cover}
+.missao .qtd{font-size:11px;color:#7a6a5e;margin-top:6px}
+.missao.feita{background-color:#FFF8E6}
+.missao .selo{position:absolute;right:-8px;top:-12px;width:44px;height:44px;transform:rotate(12deg)}
+.placar{position:relative;margin:30px 6px 10px;padding:26px 16px 16px;transform:rotate(-.6deg)}
+.placar .fita{position:absolute;top:-16px;left:50%;transform:translateX(-50%)}
+.placar ol{list-style:none}
+.placar li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #C9BCA5;font-size:14px}
+.placar li b{font-family:'Caveat';font-size:22px;color:var(--vinho);min-width:28px}
+.placar li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placar li em{font-style:normal;font-family:'Fredoka';font-weight:700}
+.placar li.campea span::after{content:"  completou tudo!";font-family:'Caveat';font-size:18px;color:#B3202E}
+.placar .vz{font-size:13px;text-align:center;padding:8px}
+/* folha da missão */
+#folha{background:rgba(25,12,12,.92);overflow-y:auto}
+.folha-papel{position:relative;margin:calc(26px + var(--safe-t)) 14px 30px;padding:30px 16px 18px}
+.folha-papel .fita{position:absolute;top:-16px;left:50%;transform:translateX(-50%)}
+.folha-papel h3{font-family:'Caveat';font-weight:700;font-size:32px;line-height:1.05;color:var(--vinho);text-align:center;margin-bottom:6px}
+.folha-papel .sub{text-align:center;font-size:12.5px;color:#5a4a40;margin-bottom:14px}
+.folha-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.folha-btns button{padding:12px 16px;font-size:14px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.folha-btns .p{background:var(--vinho);color:#FBF3E4}
+.folha-btns .s{background:#fff}
+.folha-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 10px;margin-top:22px}
+.folha-grade .foto{padding:6px 6px 28px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.folha-grade .foto .quem{font-size:17px}
+.folha-fechar{position:fixed;top:calc(10px + var(--safe-t));right:12px;z-index:3;color:#F7EBD3;font-size:15px;padding:8px 10px;background:rgba(0,0,0,.35)}
+
 /* camadas */
 .camada{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column}
 .fundo-vichy{background-color:#F3E9D8;background-image:repeating-linear-gradient(0deg,rgba(163,35,47,.55) 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,rgba(163,35,47,.55) 0 12px,transparent 12px 24px)}
@@ -153,7 +202,8 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
 .cores button.on{outline:2px solid var(--vinho)}
 
 /* visualizar */
-#ver{background:rgba(25,12,12,.94)}
+#ver{background:rgba(25,12,12,.94);z-index:25}
+#editor{z-index:30}
 .ver-topo{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + var(--safe-t)) 12px 6px;color:#F7EBD3}
 .ver-topo button{color:#F7EBD3;font-size:15px;padding:8px 10px}
 .ver-palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 16px;touch-action:pan-y}
@@ -187,6 +237,26 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
     <p style="margin-top:12px">tira foto, enfeita e manda pro álbum.<br>todo mundo vê tudo, em tempo real.</p>
   </section>
 
+  <div class="modos">
+    <button id="modoAlbum" class="on">álbum</button>
+    <button id="modoCaca">caça ao tesouro<span class="nv">novo</span></button>
+  </div>
+
+  <section id="secCaca" class="oculto">
+    <div class="caca-topo papel">
+      <h2>caça ao tesouro fotográfica</h2>
+      <p>cumpre as missões tirando foto. cada foto marca uma conta dourada. quem completar todas primeiro ganha.</p>
+      <div class="progresso" id="progresso"></div>
+      <div class="progresso-txt" id="progressoTxt"></div>
+    </div>
+    <div class="missoes" id="missoes"></div>
+    <div class="placar papel">
+      <div class="fita"><span>PLACAR</span></div>
+      <ol id="placar"></ol>
+    </div>
+  </section>
+
+  <section id="secAlbum">
   <div class="barra">
     <div class="abas">
       <button id="abaTodas" class="on">todas</button>
@@ -196,6 +266,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
   </div>
 
   <section class="grade" id="grade"></section>
+  </section>
 </main>
 
 <nav class="acoes">
@@ -234,6 +305,21 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
       <button data-aba="texto">texto</button>
     </div>
     <div class="ed-painel" id="painel"></div>
+  </div>
+</div>
+
+<!-- folha da missão -->
+<div class="camada oculto" id="folha">
+  <button class="folha-fechar" id="folhaFechar">fechar</button>
+  <div class="folha-papel papel">
+    <div class="fita"><span id="folhaNum">MISSÃO 1</span></div>
+    <h3 id="folhaTit"></h3>
+    <div class="sub" id="folhaSub"></div>
+    <div class="folha-btns">
+      <button class="p" id="folhaCam">tirar foto da missão</button>
+      <button class="s" id="folhaGal">da galeria</button>
+    </div>
+    <div class="folha-grade" id="folhaGrade"></div>
   </div>
 </div>
 
@@ -337,19 +423,38 @@ $("#btnEntrar").onclick = () => { const n = $("#inNome").value.trim(); if (!n) {
 $("#inNome").addEventListener("keydown", e => { if (e.key === "Enter") $("#btnEntrar").click(); });
 if (!NOME) pedeNome();
 
+/* ============ missões ============ */
+const MISSOES = [
+  "selfie com quem você tirou no amigo secreto, sem entregar nada",
+  "o prato mais colorido da mesa",
+  "careta de nutri vendo uva-passa no arroz",
+  "alguém comendo sobremesa sem culpa nenhuma",
+  "brinde com pelo menos 4 copos na foto",
+  "uma comida fantasiada de Natal (vale improvisar)",
+  "o look mais natalino da festa",
+  "a cartela do bingo mais cheia da rodada",
+  "pirâmide alimentar humana com 3 nutris",
+  "o presente mais misterioso ainda embrulhado",
+  "alguém pega no flagra rindo alto",
+  "foto em grupo com pelo menos 5 nutris",
+];
+let MODO = "album", MISSAO_ATUAL = null;
+
 /* ============ álbum ============ */
 let FOTOS = [], filtroMinhas = false;
+const fotosAlbum = () => FOTOS.filter(f => !f.missao);
+const fotosMissao = n => FOTOS.filter(f => f.missao === n);
 async function carregar(silencioso) {
   try {
-    const r = await fetch(`${SUPA}/rest/v1/${TABELA}?select=id,path,autora,legenda,criada_em&order=criada_em.desc&limit=1000`, {headers: H, cache: "no-store"});
+    const r = await fetch(`${SUPA}/rest/v1/${TABELA}?select=id,path,autora,legenda,criada_em,missao&order=criada_em.desc&limit=1000`, {headers: H, cache: "no-store"});
     if (!r.ok) throw new Error(r.status);
     FOTOS = await r.json();
-    desenharGrade();
+    desenharGrade(); desenharCaca(); if (!$("#folha").classList.contains("oculto")) desenharFolha();
   } catch (e) { if (!silencioso) aviso("não consegui abrir o álbum, confere a internet"); if (!FOTOS.length) desenharGrade(true); }
 }
 function desenharGrade(erro) {
-  const g = $("#grade"); const lista = filtroMinhas ? FOTOS.filter(f => minhas.has(f.id)) : FOTOS;
-  $("#contador").textContent = FOTOS.length ? `${FOTOS.length} foto${FOTOS.length > 1 ? "s" : ""}` : "";
+  const g = $("#grade"); const todas = fotosAlbum(); const lista = filtroMinhas ? todas.filter(f => minhas.has(f.id)) : todas;
+  $("#contador").textContent = todas.length ? `${todas.length} foto${todas.length > 1 ? "s" : ""}` : "";
   const ids = lista.map(f => f.id).join(",");
   if (g.dataset.ids === ids && !erro) return;
   g.dataset.ids = ids; g.innerHTML = "";
@@ -366,10 +471,67 @@ function desenharGrade(erro) {
     const d = document.createElement("div"); d.className = "durex";
     c.append(d, im, q);
     if (minhas.has(f.id)) { const m = document.createElement("span"); m.className = "minha"; m.textContent = "sua"; c.append(m); }
-    c.onclick = () => abrirFoto(f.id);
+    c.onclick = () => abrirFoto(f.id, lista);
     g.append(c);
   });
 }
+function cartaoFoto(f, lista) {
+  const c = document.createElement("div"); c.className = "foto papel";
+  const im = document.createElement("img"); im.loading = "lazy"; im.alt = ""; im.src = urlThumb(f.path);
+  im.onerror = () => { if (!im.dataset.f) { im.dataset.f = 1; im.src = urlPublica(f.path); } };
+  const q = document.createElement("div"); q.className = "quem"; q.textContent = f.autora || "alguém";
+  const d = document.createElement("div"); d.className = "durex"; c.append(d, im, q);
+  if (minhas.has(f.id)) { const m = document.createElement("span"); m.className = "minha"; m.textContent = "sua"; c.append(m); }
+  c.onclick = () => abrirFoto(f.id, lista); return c;
+}
+
+/* ============ caça ao tesouro ============ */
+function minhasMissoes() { const m = new Map(); FOTOS.forEach(f => { if (f.missao && minhas.has(f.id) && !m.has(f.missao)) m.set(f.missao, f); }); return m; }
+function desenharCaca() {
+  const feitas = minhasMissoes(), N = MISSOES.length;
+  $("#progresso").innerHTML = MISSOES.map((_, i) => `<i class="${feitas.has(i + 1) ? "ok" : ""}"></i>`).join("");
+  $("#progressoTxt").textContent = feitas.size === N ? "você completou todas!" : `${feitas.size} de ${N} missões`;
+  const box = $("#missoes"); const chave = MISSOES.map((_, i) => (feitas.get(i + 1)?.id || "") + ":" + fotosMissao(i + 1).length).join("|");
+  if (box.dataset.k !== chave) { box.dataset.k = chave; box.innerHTML = "";
+    MISSOES.forEach((t, i) => { const n = i + 1, minha = feitas.get(n), qtd = fotosMissao(n).length;
+      const c = document.createElement("button"); c.className = "missao papel" + (minha ? " feita" : "");
+      c.innerHTML = `<span class="num">${n}</span><div class="tit"></div><div class="thumb"></div><div class="qtd"></div>`;
+      c.querySelector(".tit").textContent = t;
+      const th = c.querySelector(".thumb");
+      if (minha) { const im = document.createElement("img"); im.src = urlThumb(minha.path); im.alt = ""; th.append(im); const s = document.createElement("div"); s.className = "adesivo selo"; s.innerHTML = SVG.ouro(); c.append(s); }
+      else th.textContent = "toca pra cumprir";
+      c.querySelector(".qtd").textContent = qtd ? `${qtd} foto${qtd > 1 ? "s" : ""} da galera` : "ninguém fez ainda";
+      c.onclick = () => abrirFolha(n); box.append(c); });
+  }
+  // placar por nome
+  const por = new Map();
+  [...FOTOS].filter(f => f.missao).sort((a, b) => a.criada_em < b.criada_em ? -1 : 1).forEach(f => {
+    const k = (f.autora || "alguém").trim(); if (!por.has(k)) por.set(k, {nome: k, ms: new Set(), ultima: null, completou: null});
+    const p = por.get(k); if (!p.ms.has(f.missao)) { p.ms.add(f.missao); p.ultima = f.criada_em; if (p.ms.size === N) p.completou = f.criada_em; } });
+  const lst = [...por.values()].sort((a, b) => (b.ms.size - a.ms.size) || ((a.completou || a.ultima) < (b.completou || b.ultima) ? -1 : 1));
+  const ol = $("#placar"); ol.innerHTML = "";
+  if (!lst.length) { ol.innerHTML = '<div class="vz">ninguém pontuou ainda. bora?</div>'; return; }
+  lst.slice(0, 20).forEach((p, i) => { const li = document.createElement("li"); if (p.completou && i === 0) li.className = "campea";
+    li.innerHTML = `<b>${i + 1}º</b><span></span><em>${p.ms.size}/${N}</em>`; li.querySelector("span").textContent = p.nome; ol.append(li); });
+}
+function abrirFolha(n) { MISSAO_ATUAL = n; desenharFolha(); $("#folha").classList.remove("oculto"); $("#folha").scrollTop = 0; document.body.style.overflow = "hidden"; }
+function desenharFolha() {
+  const n = MISSAO_ATUAL; if (!n) return; const lista = fotosMissao(n), feita = minhasMissoes().has(n);
+  $("#folhaNum").textContent = "MISSÃO " + n; $("#folhaTit").textContent = MISSOES[n - 1];
+  $("#folhaSub").textContent = feita ? "você já cumpriu essa. pode mandar outra se quiser" : "tira a foto, enfeita se quiser e manda";
+  const g = $("#folhaGrade"); g.innerHTML = "";
+  if (!lista.length) g.innerHTML = '<div class="vazio papel" style="transform:none;margin:0"><p>ninguém cumpriu essa ainda. seja a primeira</p></div>';
+  lista.forEach(f => g.append(cartaoFoto(f, lista)));
+}
+$("#folhaFechar").onclick = () => { $("#folha").classList.add("oculto"); MISSAO_ATUAL = null; document.body.style.overflow = ""; };
+$("#folhaCam").onclick = () => { if (!NOME) return pedeNome(); $("#inCamera").value = ""; $("#inCamera").click(); };
+$("#folhaGal").onclick = () => { if (!NOME) return pedeNome(); $("#inGaleria").value = ""; $("#inGaleria").click(); };
+function trocaModo(m) { MODO = m; $("#modoAlbum").classList.toggle("on", m === "album"); $("#modoCaca").classList.toggle("on", m === "caca");
+  $("#secAlbum").classList.toggle("oculto", m !== "album"); $("#secCaca").classList.toggle("oculto", m !== "caca"); $(".acoes").classList.toggle("oculto", m !== "album");
+  ls.set("album_modo", m); if (m === "caca") { const nv = $("#modoCaca .nv"); if (nv) nv.remove(); ls.set("album_viu_caca", "1"); } }
+$("#modoAlbum").onclick = () => trocaModo("album"); $("#modoCaca").onclick = () => trocaModo("caca");
+if (ls.get("album_viu_caca")) { const nv = $("#modoCaca .nv"); if (nv) nv.remove(); }
+if (ls.get("album_modo") === "caca") trocaModo("caca");
 $("#abaTodas").onclick = () => { filtroMinhas = false; $("#abaTodas").classList.add("on"); $("#abaMinhas").classList.remove("on"); desenharGrade(); };
 $("#abaMinhas").onclick = () => { filtroMinhas = true; $("#abaMinhas").classList.add("on"); $("#abaTodas").classList.remove("on"); desenharGrade(); };
 $("#btnAtualizar").onclick = () => { carregar(); aviso("álbum atualizado", 1200); };
@@ -377,9 +539,9 @@ setInterval(() => { if (document.visibilityState === "visible" && $("#editor").c
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") carregar(true); });
 
 /* ============ ver uma foto ============ */
-let verIdx = -1;
-function listaAtual() { return filtroMinhas ? FOTOS.filter(f => minhas.has(f.id)) : FOTOS; }
-function abrirFoto(id) { const l = listaAtual(); verIdx = l.findIndex(f => f.id === id); mostrarFoto(); $("#ver").classList.remove("oculto"); }
+let verIdx = -1, VER_LISTA = [];
+function listaAtual() { return VER_LISTA; }
+function abrirFoto(id, lista) { VER_LISTA = lista || fotosAlbum(); const l = VER_LISTA; verIdx = l.findIndex(f => f.id === id); mostrarFoto(); $("#ver").classList.remove("oculto"); }
 function mostrarFoto() {
   const l = listaAtual(); const f = l[verIdx]; if (!f) { $("#ver").classList.add("oculto"); return; }
   $("#verImg").src = urlPublica(f.path);
@@ -399,7 +561,7 @@ $("#verApagar").onclick = async () => {
   const b = $("#verApagar"); if (!b.dataset.conf) { b.dataset.conf = 1; b.textContent = "toca de novo pra apagar"; return; }
   const f = listaAtual()[verIdx]; if (!f) return;
   carregando(true, "apagando...");
-  try { await apagarFoto(f.id); FOTOS = FOTOS.filter(x => x.id !== f.id); $("#ver").classList.add("oculto"); desenharGrade(); aviso("foto apagada"); }
+  try { await apagarFoto(f.id); FOTOS = FOTOS.filter(x => x.id !== f.id); VER_LISTA = VER_LISTA.filter(x => x.id !== f.id); $("#ver").classList.add("oculto"); desenharGrade(); desenharCaca(); desenharFolha(); aviso("foto apagada"); }
   catch (e) { aviso("não deu pra apagar, tenta de novo"); }
   carregando(false);
 };
@@ -412,23 +574,23 @@ async function apagarFoto(id) {
 $("#verEditar").onclick = async () => {
   const f = listaAtual()[verIdx]; if (!f) return;
   carregando(true, "abrindo...");
-  try { const img = await carregaImg(urlPublica(f.path) + "?v=1", true); $("#ver").classList.add("oculto"); abrirEditor(img, minhas.has(f.id) ? f.id : null); }
+  try { const img = await carregaImg(urlPublica(f.path) + "?v=1", true); $("#ver").classList.add("oculto"); abrirEditor(img, minhas.has(f.id) ? f.id : null, f.missao || null); }
   catch (e) { aviso("não consegui abrir essa foto"); }
   carregando(false);
 };
 
 /* ============ entrada de fotos ============ */
-$("#btnCamera").onclick = () => { if (!NOME) return pedeNome(); $("#inCamera").value = ""; $("#inCamera").click(); };
-$("#btnGaleria").onclick = () => { if (!NOME) return pedeNome(); $("#inGaleria").value = ""; $("#inGaleria").click(); };
+$("#btnCamera").onclick = () => { MISSAO_ATUAL = null; if (!NOME) return pedeNome(); $("#inCamera").value = ""; $("#inCamera").click(); };
+$("#btnGaleria").onclick = () => { MISSAO_ATUAL = null; if (!NOME) return pedeNome(); $("#inGaleria").value = ""; $("#inGaleria").click(); };
 function carregaImg(src, cors) { return new Promise((ok, erro) => { const i = new Image(); if (cors) i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = erro; i.src = src; }); }
 async function arquivoParaImg(file) {
   const url = URL.createObjectURL(file);
   try { const i = await carregaImg(url); return i; } catch (e) { URL.revokeObjectURL(url); throw e; }
 }
-$("#inCamera").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { abrirEditor(await arquivoParaImg(f), null); } catch (er) { aviso("esse arquivo não abriu, tenta outra foto"); } };
+$("#inCamera").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { abrirEditor(await arquivoParaImg(f), null, MISSAO_ATUAL); } catch (er) { aviso("esse arquivo não abriu, tenta outra foto"); } };
 $("#inGaleria").onchange = async e => {
   const fs = [...e.target.files]; if (!fs.length) return;
-  if (fs.length === 1) { try { abrirEditor(await arquivoParaImg(fs[0]), null); } catch (er) { aviso("esse arquivo não abriu, tenta outra foto"); } return; }
+  if (fs.length === 1 || MISSAO_ATUAL) { try { abrirEditor(await arquivoParaImg(fs[0]), null, MISSAO_ATUAL); } catch (er) { aviso("esse arquivo não abriu, tenta outra foto"); } return; }
   let ok = 0;
   for (let i = 0; i < fs.length; i++) {
     carregando(true, `mandando ${i + 1} de ${fs.length}...`);
@@ -447,14 +609,14 @@ async function subir(path, blob) {
   const r = await fetch(`${SUPA}/storage/v1/object/${BUCKET}/${path}`, {method: "POST", headers: {...H, "Content-Type": "image/jpeg", "x-upsert": "false", "cache-control": "31536000"}, body: blob});
   if (!r.ok) throw new Error("upload " + r.status);
 }
-async function enviar(canvas, legenda) {
+async function enviar(canvas, legenda, missao) {
   const nome = `fotos/${Date.now().toString(36)}-${rnd(6)}.jpg`;
   const grande = await blobDe(canvas, .86);
   const t = reduzir(canvas, THUMB); const peq = await blobDe(t, .8);
   await subir(nome, grande);
   await subir(nome.replace(/\.jpg$/, "_t.jpg"), peq);
   const r = await fetch(`${SUPA}/rest/v1/${TABELA}?select=id`, {method: "POST", headers: {...H, "Content-Type": "application/json", Prefer: "return=representation"},
-    body: JSON.stringify({path: nome, autora: NOME.slice(0, 40), legenda: legenda || null, dono_hash: await sha256(TOKEN)})});
+    body: JSON.stringify({path: nome, autora: NOME.slice(0, 40), legenda: legenda || null, missao: missao || null, dono_hash: await sha256(TOKEN)})});
   if (!r.ok) throw new Error("registro " + r.status);
   const [linha] = await r.json(); minhas.add(linha.id); salvaMinhas();
   return linha.id;
@@ -622,9 +784,10 @@ const E = {orig: null, filtro: "natural", base: null, moldura: "nenhuma", itens:
 let svgCache = {};
 async function imgAdesivo(nome) { if (!svgCache[nome]) svgCache[nome] = await svgImg(SVG[nome]()); return svgCache[nome]; }
 
-function abrirEditor(img, substitui) {
+function abrirEditor(img, substitui, missao) {
+  E.missao = missao || null;
   E.orig = reduzir(img, MAX_LADO); E.filtro = "natural"; E.cacheFiltro = {natural: E.orig}; E.base = E.orig; E.moldura = "nenhuma"; E.itens = []; E.sel = -1; E.substitui = substitui;
-  $("#edSalvar").textContent = substitui ? "salvar no lugar" : "mandar pro álbum";
+  $("#edSalvar").textContent = substitui ? "salvar no lugar" : E.missao ? "cumprir missão" : "mandar pro álbum";
   $("#editor").classList.remove("oculto"); document.body.style.overflow = "hidden";
   E.miniFonte = reduzir(img, 180); E.minis = {};
   trocaAba("filtros"); render(); dica("escolhe um filtro, uma moldura e enfeita");
@@ -754,19 +917,20 @@ function reposiciona() {
   layoutAnterior = L; render();
 }
 const _abrir = abrirEditor; // guarda layout inicial
-abrirEditor = function (img, s) { layoutAnterior = null; _abrir(img, s); layoutAnterior = geom().L; };
+abrirEditor = function (img, s, m) { layoutAnterior = null; _abrir(img, s, m); layoutAnterior = geom().L; };
 
 $("#edCancelar").onclick = () => { if (E.itens.length && !$("#edCancelar").dataset.conf) { $("#edCancelar").dataset.conf = 1; $("#edCancelar").textContent = "descartar?"; setTimeout(() => { $("#edCancelar").dataset.conf = ""; $("#edCancelar").textContent = "cancelar"; }, 2500); return; } $("#edCancelar").dataset.conf = ""; $("#edCancelar").textContent = "cancelar"; fecharEditor(); };
 $("#edSalvar").onclick = async () => {
   E.sel = -1; render(true);
   carregando(true, "mandando pro álbum...");
   try {
-    await enviar(tela);
+    const eraNova = E.missao && !minhasMissoes().has(E.missao);
+    await enviar(tela, null, E.missao);
     if (E.substitui) { try { await apagarFoto(E.substitui); } catch (e) {} }
     fecharEditor(); await carregar(true);
     if (filtroMinhas) desenharGrade();
-    window.scrollTo({top: 0, behavior: "smooth"});
-    aviso(E.substitui ? "foto atualizada" : "foi pro álbum!");
+    if (MODO === "album" && !E.missao) window.scrollTo({top: 0, behavior: "smooth"});
+    aviso(E.substitui ? "foto atualizada" : E.missao ? (eraNova ? (minhasMissoes().size === MISSOES.length ? "VOCÊ COMPLETOU TODAS AS MISSÕES!" : "missão cumprida! mais uma conta dourada") : "mais uma foto na missão") : "foi pro álbum!", 3500);
   } catch (e) { aviso("não foi, confere a internet e tenta de novo", 3500); }
   carregando(false);
 };
