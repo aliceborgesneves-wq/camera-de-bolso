@@ -234,7 +234,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
     <div class="adesivo s3" data-svg="arvore"></div>
     <h1>as fotos da festa</h1>
     <div class="contas" id="contasCapa"></div>
-    <p style="margin-top:12px">tira foto, enfeita e manda pro álbum.<br>todo mundo vê tudo, em tempo real.</p>
+    <p style="margin-top:12px">um álbum compartilhado pra registrar a nossa festa toda num lugar só.</p>
   </section>
 
   <div class="modos">
@@ -245,7 +245,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
   <section id="secCaca" class="oculto">
     <div class="caca-topo papel">
       <h2>caça ao tesouro fotográfica</h2>
-      <p>cumpre as missões tirando foto. cada foto marca uma conta dourada. quem completar todas primeiro ganha.</p>
+      <p>cumpra as missões da festa tirando a foto de cada desafio. cada foto é um pequeno desafio pra você completar, e quem completar as 12 primeiro ganha.</p>
       <div class="progresso" id="progresso"></div>
       <div class="progresso-txt" id="progressoTxt"></div>
     </div>
@@ -460,7 +460,7 @@ function desenharGrade(erro) {
   g.dataset.ids = ids; g.innerHTML = "";
   if (!lista.length) {
     const v = document.createElement("div"); v.className = "vazio papel";
-    v.innerHTML = filtroMinhas ? "<b>nenhuma sua ainda</b><p>aperta a bolinha vermelha e manda a primeira</p>" : erro ? "<b>ops</b><p>o álbum não carregou. confere a internet e aperta atualizar.</p>" : "<b>o álbum tá esperando</b><p>aperta a bolinha vermelha lá embaixo e tira a primeira foto da festa</p>";
+    v.innerHTML = filtroMinhas ? "<b>nenhuma sua ainda</b><p>aperta a bolinha vermelha e manda a primeira</p>" : erro ? "<b>ops</b><p>o álbum não carregou. confere a internet e aperta atualizar.</p>" : "<b>vem fazer parte do álbum</b><p>é só apertar a bolinha vermelha e tirar a sua foto da festa</p>";
     g.append(v); return;
   }
   lista.forEach(f => {
