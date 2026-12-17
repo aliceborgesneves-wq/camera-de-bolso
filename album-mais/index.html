@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Álbum das Mais</title>
+<title>Álbum das Mais Mais</title>
 <meta name="theme-color" content="#6E2621">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Álbum das Mais">
+<meta name="apple-mobile-web-app-title" content="Álbum das Mais Mais">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -227,7 +227,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
 
 <main>
   <section class="capa papel">
-    <div class="fita"><span>ÁLBUM DAS MAIS</span></div>
+    <div class="fita"><span>ÁLBUM DAS MAIS MAIS</span></div>
     <div class="clipe" id="clipeCapa"></div>
     <div class="adesivo s1" data-svg="ouro"></div>
     <div class="adesivo s2" data-svg="estrelaPapel"></div>
@@ -436,7 +436,7 @@ const MISSOES = [
   "recriem uma foto antiga do grupo",
   "alguém pega no flagra rindo alto",
   "o abraço mais apertado da festa",
-  "foto em grupo com todas as mais",
+  "foto em grupo com todas as mais mais",
 ];
 let MODO = "album", MISSAO_ATUAL = null;
 
@@ -547,7 +547,7 @@ function mostrarFoto() {
   $("#verImg").src = urlPublica(f.path);
   $("#verQuem").textContent = f.autora || "alguém"; $("#verHora").textContent = quando(f.criada_em);
   $("#verPos").textContent = `${verIdx + 1} de ${l.length}`;
-  $("#verBaixar").href = urlPublica(f.path) + "?download=" + encodeURIComponent(`festa-das-mais-${verIdx + 1}.jpg`);
+  $("#verBaixar").href = urlPublica(f.path) + "?download=" + encodeURIComponent(`festa-das-mais-mais-${verIdx + 1}.jpg`);
   $("#verApagar").classList.toggle("oculto", !minhas.has(f.id));
   $("#verApagar").textContent = "apagar"; $("#verApagar").dataset.conf = "";
 }
