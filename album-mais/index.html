@@ -221,6 +221,74 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
 #carregando{position:fixed;inset:0;z-index:40;background:rgba(25,12,12,.75);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#F7EBD3;font-family:'Caveat';font-size:26px}
 #carregando .estrela{width:70px;height:70px;animation:gira 1.6s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
+
+/* tutorial: salvar na tela do celular */
+.tuto-chamada{position:relative;width:min(360px,100%);margin-top:26px;padding:14px 16px 16px;text-align:center;transform:rotate(1deg)}
+.tuto-chamada b{display:block;font-family:'Caveat';font-weight:700;font-size:24px;color:var(--vinho);line-height:1.05}
+.tuto-chamada small{display:block;font-size:12px;margin:4px 0 10px;line-height:1.4}
+.tuto-bts{display:flex;gap:10px;justify-content:center}
+.tuto-bts button{flex:1;max-width:150px;padding:10px 8px;font-size:14px;background:#FBFAF6;border:2px solid var(--vinho);color:var(--vinho);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.tuto-bts button:nth-child(2){transform:rotate(-1.5deg)}
+#tuto{align-items:center;justify-content:center;padding:16px;z-index:40}
+#tuto .card{position:relative;width:min(340px,100%);padding:30px 16px 16px;text-align:center}
+#tuto .fita{position:absolute;top:-16px;left:50%;transform:translateX(-50%)}
+.tuto-abas{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.tuto-abas button{padding:6px 12px;font-size:13px;border-bottom:2px solid transparent;color:#8a7d6c}
+.tuto-abas button.on{color:var(--vinho);border-color:var(--vinho)}
+.tuto-legenda{font-family:'Caveat';font-weight:700;font-size:23px;color:var(--vinho);line-height:1.05;min-height:50px;margin-top:12px;display:flex;align-items:center;justify-content:center}
+.tuto-pontos{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.tuto-pontos i{width:8px;height:8px;border-radius:50%;background:#D8CDBB;transition:background .3s}
+.tuto-pontos i.on{background:var(--ouro)}
+.tuto-obs{font-size:11px;line-height:1.4;margin-top:8px;color:#6b5f52}
+#tuto .btn-grande{margin-top:10px;padding:10px 22px;font-size:14px}
+/* o celzinho */
+.cel{position:relative;width:184px;height:360px;margin:0 auto;border-radius:28px;background:#1d1716;padding:8px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.cel .tela{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:#F3E9D8;font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;color:#222;text-align:left}
+.cel .site{position:absolute;inset:0;background-color:#F3E9D8;background-image:repeating-linear-gradient(0deg,rgba(163,35,47,.45) 0 8px,transparent 8px 16px),repeating-linear-gradient(90deg,rgba(163,35,47,.45) 0 8px,transparent 8px 16px)}
+.cel .site .mini{position:absolute;left:18px;right:18px;top:92px;height:110px;background:var(--papel);box-shadow:0 2px 5px rgba(0,0,0,.3);transform:rotate(-2deg)}
+.cel .site .mini::before{content:"";position:absolute;left:50%;top:-8px;width:70px;height:16px;margin-left:-35px;background:var(--rosa)}
+.cel .site .mini::after{content:"";position:absolute;left:18px;right:18px;top:38px;height:44px;background:repeating-linear-gradient(180deg,#d6c8b2 0 3px,transparent 3px 12px)}
+.cel .barra-ios{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(248,248,248,.96);display:flex;align-items:center;gap:6px;padding:0 8px;border-top:1px solid #ddd}
+.cel .barra-ios .url{flex:1;height:26px;border-radius:13px;background:#e6e6e9;font-size:9px;display:flex;align-items:center;justify-content:center;color:#555}
+.cel .barra-ios .bt{width:26px;height:26px;border-radius:13px;background:#e6e6e9;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#007aff}
+.cel .barra-and{position:absolute;left:0;right:0;top:0;height:40px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 6px 0 10px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.cel .barra-and .url{flex:1;height:24px;border-radius:12px;background:#eef0f3;font-size:9px;display:flex;align-items:center;padding-left:8px;color:#444}
+.cel .barra-and .bt{width:20px;height:26px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#444;line-height:1}
+.cel .menu,.cel .folhinha,.cel .dialogo,.cel .home{position:absolute;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.cel .menu{background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);font-size:10px;overflow:hidden;width:128px}
+.cel .menu div{padding:8px 10px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.cel .menu div.alvo{font-weight:700}
+.cel .menu-ios{right:8px;bottom:52px;transform:translateY(10px)}
+.cel .menu-and{right:6px;top:34px;transform:translateY(-10px);border-radius:4px}
+.cel .folhinha{left:0;right:0;bottom:0;height:62%;background:#f2f2f7;border-radius:14px 14px 0 0;transform:translateY(100%);padding:10px 8px;font-size:10px}
+.cel .folhinha .lin{background:#fff;padding:9px 10px;border-bottom:1px solid #e5e5ea;display:flex;justify-content:space-between}
+.cel .folhinha .lin:first-of-type{border-radius:10px 10px 0 0}.cel .folhinha .lin:last-of-type{border-radius:0 0 10px 10px;border:0}
+.cel .folhinha .lin.alvo{font-weight:700}
+.cel .folhinha .apps{display:flex;gap:8px;margin:2px 0 10px}.cel .folhinha .apps i{width:30px;height:30px;border-radius:8px;background:#d1d1d6}
+.cel .dialogo{left:12px;right:12px;top:110px;background:#fff;border-radius:14px;padding:12px;font-size:10px;box-shadow:0 6px 20px rgba(0,0,0,.35);transform:scale(.9)}
+.cel .dialogo .tit{font-weight:700;font-size:11px;margin-bottom:8px}
+.cel .dialogo .app{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cel .dialogo .app img{width:34px;height:34px;border-radius:8px}
+.cel .dialogo .bts{display:flex;justify-content:flex-end;gap:14px;font-weight:700;color:#1a73e8}
+.cel .dialogo.ios{top:0;left:0;right:0;bottom:0;border-radius:0;transform:translateY(100%);padding:14px 10px;background:#f2f2f7}
+.cel .dialogo.ios .topo{display:flex;justify-content:space-between;font-size:10px;color:#007aff;margin-bottom:16px}
+.cel .dialogo.ios .topo b{font-weight:700;padding:2px 4px}
+.cel .dialogo.ios .tit{text-align:center;margin-bottom:12px}
+.cel .dialogo.ios .app{background:#fff;padding:10px;border-radius:10px}
+.cel .home{inset:0;background:linear-gradient(160deg,#E7B6B0,#8E1B2C);padding:34px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px;align-content:start}
+.cel .home i{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.35);margin:0 auto}
+.cel .home .nosso{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:7.5px;color:#fff;text-align:center;line-height:1.1}
+.cel .home .nosso img{width:34px;height:34px;border-radius:9px;transform:scale(0);box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.cel .home .brilho{position:absolute;width:60px;height:60px;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,240,180,.95) 0 8%,transparent 9%) 50% 0/10px 10px no-repeat,radial-gradient(circle,rgba(255,240,180,.95) 0 8%,transparent 9%) 0 50%/10px 10px no-repeat,radial-gradient(circle,rgba(255,240,180,.95) 0 8%,transparent 9%) 100% 50%/10px 10px no-repeat,radial-gradient(circle,rgba(255,240,180,.95) 0 8%,transparent 9%) 50% 100%/10px 10px no-repeat}
+.cel[data-p="menu"] .menu,.cel[data-p="folha"] .folhinha,.cel[data-p="dialogo"] .dialogo,.cel[data-p="home"] .home{opacity:1;transform:none}
+.cel[data-p="home"] .home .nosso img{animation:popa .6s .25s cubic-bezier(.3,1.6,.5,1) forwards}
+.cel[data-p="home"] .home .brilho{animation:brilha .9s .55s ease-out}
+@keyframes popa{to{transform:scale(1)}}
+@keyframes brilha{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+.cel .alvo.pisca{background:#e8f0fe}
+.dedo{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(142,27,44,.35);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.35);transition:left .55s ease-in-out,top .55s ease-in-out,opacity .3s;z-index:5;pointer-events:none}
+.dedo.toca{animation:toca .35s ease-out}
+@keyframes toca{50%{transform:scale(.7);background:rgba(142,27,44,.6)}}
 </style>
 </head>
 <body>
@@ -287,6 +355,26 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 12px;border
     <p>seu nome aparece embaixo das fotos que você mandar</p>
     <input type="text" id="inNome" maxlength="30" placeholder="seu nome" autocomplete="given-name">
     <button class="btn-grande" id="btnEntrar">entrar no álbum</button>
+  </div>
+
+  <div class="tuto-chamada papel">
+    <b>quer o álbum como app no celular?</b>
+    <small>assim ele fica na tela inicial junto com os seus outros apps. escolha o seu celular:</small>
+    <div class="tuto-bts"><button data-so="and">tenho android</button><button data-so="ios">tenho iphone</button></div>
+  </div>
+</div>
+
+
+<!-- tutorial: salvar na tela -->
+<div class="camada fundo-escuro oculto" id="tuto">
+  <div class="card papel">
+    <div class="fita"><span>NA TELA DO CELULAR</span></div>
+    <div class="tuto-abas"><button data-so="and">android</button><button data-so="ios">iphone</button></div>
+    <div class="cel" id="cel"></div>
+    <div class="tuto-legenda" id="tutoLeg"></div>
+    <div class="tuto-pontos" id="tutoPontos"></div>
+    <div class="tuto-obs" id="tutoObs"></div>
+    <button class="btn-grande" id="tutoFechar">entendi</button>
   </div>
 </div>
 
@@ -419,6 +507,77 @@ $("#estrelaCarregando").innerHTML = SVG.ouro();
 /* ============ nome ============ */
 let NOME = ls.get("mais_nome") || "";
 function pedeNome() { $("#nome").classList.remove("oculto"); $("#inNome").value = NOME; setTimeout(() => $("#inNome").focus(), 200); }
+
+/* ============ tutorial: salvar na tela do celular ============ */
+const TUTO_APP = "Álbum das Mais Mais";
+const TUTO = {
+  ios: { obs: "funciona no safari. se você abriu pelo whatsapp ou instagram, abre o link no safari antes.",
+    html: `<div class="site"><div class="mini"></div></div>
+      <div class="barra-ios"><div class="url">aliceborgesneves…</div><div class="bt" id="tAlvo0">•••</div></div>
+      <div class="menu menu-ios"><div>Recarregar</div><div class="alvo" id="tAlvo1">Compartilhar <span>⇪</span></div><div>Favoritos</div></div>
+      <div class="folhinha"><div class="apps"><i></i><i></i><i></i><i></i></div><div class="lin">Copiar</div><div class="lin">Adicionar aos Favoritos</div><div class="lin alvo" id="tAlvo2">Adicionar à Tela de Início <span>⊞</span></div></div>
+      <div class="dialogo ios"><div class="topo"><span>Cancelar</span><b id="tAlvo3">Adicionar</b></div><div class="tit">Adicionar à Tela de Início</div><div class="app"><img src="icone-192.png" alt=""><span>${TUTO_APP}</span></div></div>
+      <div class="home"></div>`,
+    passos: [
+      { p: "site", alvo: "tAlvo0", txt: "abre no safari e toca nos três pontinhos" },
+      { p: "menu", alvo: "tAlvo1", txt: "toca em compartilhar" },
+      { p: "folha", alvo: "tAlvo2", txt: "desce e toca em adicionar à tela de início" },
+      { p: "dialogo", alvo: "tAlvo3", txt: "toca em adicionar" },
+      { p: "home", txt: "pronto! o álbum virou app ✦" } ] },
+  and: { obs: "funciona no chrome. se aparecer instalar app em vez de adicionar à tela inicial, pode tocar nele que é a mesma coisa.",
+    html: `<div class="site"><div class="mini"></div></div>
+      <div class="barra-and"><div class="url">aliceborgesneves…</div><div class="bt" id="tAlvo0">⋮</div></div>
+      <div class="menu menu-and"><div>Nova guia</div><div>Favoritos</div><div class="alvo" id="tAlvo1">Adicionar à tela inicial</div><div>Compartilhar</div></div>
+      <div class="dialogo"><div class="tit">Adicionar à tela inicial</div><div class="app"><img src="icone-192.png" alt=""><span>${TUTO_APP}</span></div><div class="bts"><span>Cancelar</span><span id="tAlvo2">Adicionar</span></div></div>
+      <div class="home"></div>`,
+    passos: [
+      { p: "site", alvo: "tAlvo0", txt: "abre no chrome e toca nos três pontinhos" },
+      { p: "menu", alvo: "tAlvo1", txt: "toca em adicionar à tela inicial" },
+      { p: "dialogo", alvo: "tAlvo2", txt: "toca em adicionar" },
+      { p: "home", txt: "pronto! o álbum virou app ✦" } ] }
+};
+let tutoTimer = [];
+function tutoLimpa() { tutoTimer.forEach(clearTimeout); tutoTimer = []; }
+function tutoAbre(so) {
+  tutoLimpa();
+  const t = TUTO[so], cel = $("#cel");
+  document.querySelectorAll("#tuto .tuto-abas button").forEach(b => b.classList.toggle("on", b.dataset.so === so));
+  cel.innerHTML = `<div class="tela">${t.html}<div class="dedo" id="dedo"></div></div>`;
+  const home = cel.querySelector(".home");
+  for (let i = 0; i < 11; i++) home.insertAdjacentHTML("beforeend", "<i></i>");
+  home.insertAdjacentHTML("beforeend", `<div class="nosso"><img src="icone-192.png" alt=""><span>${TUTO_APP}</span></div><div class="brilho"></div>`);
+  $("#tutoObs").textContent = t.obs;
+  $("#tutoPontos").innerHTML = t.passos.map(() => "<i></i>").join("");
+  $("#tuto").classList.remove("oculto");
+  const dedo = cel.querySelector("#dedo"), tela = cel.querySelector(".tela");
+  const centro = id => { const a = cel.querySelector("#" + id).getBoundingClientRect(), r = tela.getBoundingClientRect(); return [a.left - r.left + a.width / 2, a.top - r.top + a.height / 2]; };
+  dedo.style.left = "130px"; dedo.style.top = "250px"; dedo.style.opacity = 0;
+  let i = 0;
+  const passo = () => {
+    const ps = t.passos[i];
+    cel.dataset.p = ps.p;
+    $("#tutoLeg").textContent = `${i + 1}. ${ps.txt}`;
+    document.querySelectorAll("#tutoPontos i").forEach((d, k) => d.classList.toggle("on", k <= i));
+    cel.querySelectorAll(".pisca").forEach(e => e.classList.remove("pisca"));
+    if (ps.p === "home") {
+      dedo.style.opacity = 0;
+      const n = home.querySelector(".nosso img").getBoundingClientRect(), r = tela.getBoundingClientRect(), b = home.querySelector(".brilho");
+      b.style.left = (n.left - r.left - 13) + "px"; b.style.top = (n.top - r.top - 13) + "px";
+      i = 0; tutoTimer.push(setTimeout(() => { cel.dataset.p = "site"; dedo.style.left = "130px"; dedo.style.top = "250px"; tutoTimer.push(setTimeout(passo, 500)); }, 3000));
+      return;
+    }
+    tutoTimer.push(setTimeout(() => {
+      const [x, y] = centro(ps.alvo); dedo.style.opacity = 1; dedo.style.left = x + "px"; dedo.style.top = y + "px";
+      tutoTimer.push(setTimeout(() => { dedo.classList.remove("toca"); void dedo.offsetWidth; dedo.classList.add("toca"); cel.querySelector("#" + ps.alvo).classList.add("pisca"); }, 750));
+      tutoTimer.push(setTimeout(() => { i++; passo(); }, 1500));
+    }, 450));
+  };
+  passo();
+}
+document.querySelectorAll("[data-so]").forEach(b => b.onclick = () => tutoAbre(b.dataset.so));
+$("#tutoFechar").onclick = () => { tutoLimpa(); $("#tuto").classList.add("oculto"); };
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) document.querySelectorAll(".tuto-chamada").forEach(e => e.remove());
+
 $("#btnEntrar").onclick = () => { const n = $("#inNome").value.trim(); if (!n) { aviso("escreve seu nome primeiro"); return; } NOME = n.slice(0, 30); ls.set("mais_nome", NOME); $("#nome").classList.add("oculto"); };
 $("#inNome").addEventListener("keydown", e => { if (e.key === "Enter") $("#btnEntrar").click(); });
 if (!NOME) pedeNome();
