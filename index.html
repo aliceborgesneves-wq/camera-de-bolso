@@ -247,7 +247,7 @@ const video = document.createElement('video');
 video.setAttribute('playsinline', ''); video.muted = true; video.autoplay = true;
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const OWNER_NAME = 'Thaís';
+const OWNER_NAME = 'Thaïs';
 
 let store = {};
 try { store = JSON.parse(localStorage.getItem('camb') || '{}'); } catch (e) {}
