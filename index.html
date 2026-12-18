@@ -522,22 +522,23 @@ function jingle() { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => ton
 
 
 /* ---------- trilha de fundo original (chiptune) ----------
-   Composição própria, só no clima de indie com guitarra sonhadora e um pouco de garagem.
+   Composição própria, pop dançante e nostálgico com cara de anos 2000, em fá maior.
    Não usa nenhuma melodia existente. Toca em loop depois do primeiro toque na tela. */
 const MUS = {on: store.music !== false, playing: false, step: 0, next: 0, timer: 0, out: null};
-const BPM = 96, EIGHTH = 60 / BPM / 2;
+const BPM = 112, EIGHTH = 60 / BPM / 2;
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 // acordes por compasso (notas MIDI), 16 compassos
-const CH = {Em: [52, 55, 59, 64], C7: [48, 52, 55, 59], G: [43, 50, 55, 59], D: [50, 54, 57, 62], Am: [45, 52, 57, 60], C: [48, 52, 55, 60], B: [47, 51, 54, 59]};
-const BARS = ['Em', 'C7', 'G', 'D', 'Em', 'C7', 'G', 'D', 'Am', 'C', 'Em', 'D', 'Am', 'C', 'B', 'D'];
+const CH = {F: [41, 48, 53, 57], Am: [45, 52, 57, 60], Bb: [46, 53, 58, 62], C: [48, 55, 60, 64], Dm: [50, 57, 62, 65], Gm: [43, 50, 55, 58]};
+const BARS = ['F', 'Am', 'Bb', 'C', 'F', 'Am', 'Bb', 'C', 'Dm', 'Bb', 'F', 'C', 'Dm', 'Bb', 'Gm', 'C'];
 const _ = null;
 const MEL = [
-  [71, _, 74, _, 76, _, 74, 71], [72, _, 71, _, 67, _, _, _], [67, _, 71, _, 74, _, 76, 74], [78, _, 76, _, 74, _, _, _],
-  [71, _, 74, _, 76, _, 79, _], [78, _, 76, _, 74, _, 72, _], [71, _, _, 74, _, _, 71, 67], [66, _, _, _, 69, _, _, _],
-  [76, _, _, _, 74, _, 72, _], [72, _, _, _, 76, _, 79, _], [79, _, _, _, 78, _, 76, _], [74, _, _, _, _, _, 78, _],
-  [81, _, _, _, 79, _, 76, _], [79, _, _, _, 76, _, 72, _], [75, _, 78, _, 75, _, 71, _], [74, _, _, _, _, _, _, _],
+  [72, _, 72, 69, _, 72, _, 74], [76, _, 74, 72, _, 69, _, _], [70, _, 74, _, 72, 70, _, 69], [67, _, _, 69, _, 72, _, _],
+  [72, _, 72, 69, _, 72, _, 74], [76, _, 77, 76, _, 74, _, 72], [74, _, _, 72, 70, _, 69, _], [67, _, 69, _, 70, _, 72, _],
+  [77, _, 76, 74, _, 72, _, 74], [74, _, _, 72, _, 70, _, _], [69, _, 72, _, 77, _, 76, 74], [76, _, _, _, 72, _, _, _],
+  [77, _, 76, 74, _, 72, _, 81], [79, _, 77, _, 74, _, 72, _], [70, _, 72, _, 74, _, 76, _], [77, _, _, _, _, _, _, _],
 ];
-const ARP = [0, 1, 2, 3, 2, 1, 2, 3];
+const ARP = [0, 2, 3, 1, 2, 3, 1, 3];
+const BASS = [0, _, _, 12, 0, _, 7, _];
 let pulse = null, noiseBuf = null;
 function musInit() {
   const a = actx();
@@ -574,17 +575,18 @@ function musTick() {
   const a = ac; if (!a || !MUS.playing) return;
   while (MUS.next < a.currentTime + .25) {
     const t = MUS.next, st = MUS.step % 128, bar = st >> 3, e = st & 7, ch = CH[BARS[bar]];
-    // baixo andando em colcheias, com oitava nos contratempos
-    note(a, t, ch[0] - 12 + (e === 3 || e === 7 ? 12 : 0), EIGHTH * .9, .07, 'square');
-    // arpejo brilhante com eco
-    note(a, t, ch[ARP[e]] + 12, EIGHTH * .8, .025, 'triangle', true);
-    // melodia
+    // baixo saltitante: fundamental, oitava e quinta
+    const bs = BASS[e]; if (bs != null) note(a, t, ch[0] + bs, EIGHTH * 1.6, .06, 'square');
+    // arpejo suave com eco, como um pianinho
+    note(a, t, ch[ARP[e]] + 12, EIGHTH * .9, .022, 'sine', true);
+    if (e === 1 || e === 5) note(a, t, ch[3] + 12, EIGHTH * .6, .014, 'triangle');
+    // melodia: triângulo doce com um pouquinho de pulso por cima
     const m = MEL[bar][e];
-    if (m) { let len = 1; while (e + len < 8 && MEL[bar][e + len] == null && len < 4) len++; note(a, t, m, EIGHTH * len * .95, .045, 'pulse', true); }
-    // bateria
-    if (e === 0 || e === 5) hit(a, t, 'k');
+    if (m) { let len = 1; while (e + len < 8 && MEL[bar][e + len] == null && len < 4) len++; const d = EIGHTH * len * .95; note(a, t, m, d, .06, 'triangle', true); note(a, t, m, d, .012, 'pulse'); }
+    // bateria de pop: bumbo no tempo, caixa no 2 e 4, chimbal no contratempo
+    if (e === 0 || e === 4) hit(a, t, 'k');
     if (e === 2 || e === 6) hit(a, t, 's');
-    hit(a, t, 'h');
+    if (e & 1) hit(a, t, 'h');
     MUS.next += EIGHTH; MUS.step++;
   }
 }
